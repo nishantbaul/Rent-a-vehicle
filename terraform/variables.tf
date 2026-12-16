@@ -8,10 +8,10 @@ variable "instance_type" {
 
 variable "key_name" {
   description = "Existing AWS EC2 key pair name"
-  type = string
+  type        = string
 }
 
 variable "my_ip" {
   description = "Your public Ip/32"
-  type = string
+  type        = string
 }

@@ -35,4 +35,7 @@ dist-ssr
 node_modules/
 dist/
 coverage/
-terraform.tfvars
+terraform.tfvars.terraform/
+*.tfstate
+*.tfstate.*
+node_modules/
