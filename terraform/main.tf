@@ -17,7 +17,7 @@ resource "aws_vpc" "rent_vpc" {
   enable_dns_hostnames = true
 
   tags = {
-    Name = "Rent-a-Vehicle-VPC"
+    Name = "Rent-a-Ride-VPC"
   }
 }
 
@@ -28,7 +28,7 @@ resource "aws_subnet" "rent_subnet" {
   map_customer_owned_ip_on_launch = true
 
   tags = {
-    Name = "Rent-a-Vehicle-Public-Subnet"
+    Name = "Rent-a-Ride-Public-Subnet"
   }
 }
 
@@ -51,7 +51,7 @@ resource "aws_route_table_association" "public_assoc" {
 }
 
 resource "aws_security_group" "rent_sg" {
-  name   = "rent-a-vehicle-sg"
+  name   = "rent-a-Ride-sg"
   vpc_id = aws_vpc.rent_vpc.id
 
   ingress {
@@ -96,6 +96,6 @@ resource "aws_instance" "rent_server" {
   }
 
   tags = {
-    Name = "Rent-a-Vehicle-Server"
+    Name = "Rent-a-Ride-Server"
   }
 }
