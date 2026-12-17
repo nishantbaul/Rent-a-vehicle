@@ -1,31 +1,33 @@
 ---
 - name: Configure Rent-a-Ride server
   hosts: webservers
-  become: Yes
+  become: true
 
   tasks:
-
-    - name: Update packages
-      apt:
-        update_cache: yes
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
 
     - name: Install required packages
-      apt:
+      ansible.builtin.apt:
         name:
           - nginx
           - docker.io
           - git
           - curl
         state: present
+      environment:
+        DEBIAN_FRONTEND: noninteractive
 
-    - name: Start Docker
-      service:
+    - name: Start and enable Docker
+      ansible.builtin.service:
         name: docker
         state: started
-        enabled: yes
+        enabled: true
 
-    - name: Start Nginx
-      service:
+    - name: Start and enable Nginx
+      ansible.builtin.service:
         name: nginx
         state: started
-        enabled: yes
+        enabled: true
