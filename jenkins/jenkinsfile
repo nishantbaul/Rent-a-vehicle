@@ -1,0 +1,92 @@
+pipeline {
+    agent any
+    environment {
+        DOCKER_USER = 'dockerhub_username'
+        BACKEND_IMAGE = 'rentaride-backend'
+        FRONTEND_IMAGE = 'rentaride-frontend'
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                url:'https://github.com/nishantbaul/Rent-a-vehicle'
+            }
+        }
+        stage('Backend Dependencies') {
+            steps {
+                dir('backend'){
+                    sh 'npm ci'
+                }
+            }
+        }
+        stage('Backend Test') {
+            steps {
+                dir('backend'){
+                    sh 'npm test'
+                }
+            }
+        }
+        stage('Frontend Build') {
+            steps {
+                dir('client'){
+                    sh 'npm ci'
+                    sh 'npm run build'
+                }
+            }
+        }
+        stage('Docker Build') {
+            steps {
+                sh '''
+                docker build -f docker/backend/Dockerfile \
+                -t $DOCKER_USER/$BACKEND_IMAGE:$BUILD_NUMBER .
+
+                docker build -f docker/frontend/Dockerfile \
+                -t $DOCKER_USER/$FRONTEND_IMAGE:$BUILD_NUMBER .
+                '''
+            }
+        }
+        stage('Security Scan') {
+            steps {
+                sh '''
+                trivy image --exit-code 1 \
+                --severity CRITICAL \
+                $DOCKER_USER/$BACKEND_IMAGE:$BUILD_NUMBER
+
+                trivy image --exit-code 1 \
+                --severity CRITICAL \
+                $DOCKER_USER/$FRONTEND_IMAGE:$BUILD_NUMBER
+                '''
+            }
+        }
+        stage('Push Images') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DH_USER',
+                        passwordVariable: 'DH_PASS'
+                    )
+                ]) {
+                    sh '''
+                    echo "$DH_PASS" | docker login \
+                    -u "$DH_USER" --password-stdin
+
+                    docker push $DOCKER_USER/$BACKEND_IMAGE:$BUILD_NUMBER
+
+                    docker push $DOCKER_USER/$FRONTEND_IMAGE:$BUILD_NUMBER
+
+                    docker logout
+                    '''
+                }
+            }
+        }
+    }
+    post {
+        success {
+            echo 'Rent-a Ride CI Pipeline Completed!'
+        }
+        failure {
+            echo 'Pipeline failed. Check Jenkins console output'
+        }
+    }
+}
