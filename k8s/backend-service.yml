@@ -1,12 +1,13 @@
-appVersion: v1
+apiVersion: v1
 kind: Service
-metadata: 
-  name: backend-servoce
+metadata:
+  name: backend-service
   namespace: rentaride
-spec: 
- type: ClusterIP
- selector: 
-   app: backend
- ports: 
-   - port: 5000
-     targetPort: 5000
+spec:
+  selector:
+    app: backend
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+  type: ClusterIP
