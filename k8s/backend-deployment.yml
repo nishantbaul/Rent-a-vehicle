@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: backend
+  namespace: rentaride
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+        - name: backend
+
+          image: rent-a-ride-backend/rentaride-backend:1
+
+          ports:
+            - containerPort: 5000
+
+          envFrom:
+            - secretRef:
+                name: rentaride-backend-secret
