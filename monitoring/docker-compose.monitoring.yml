@@ -29,19 +29,12 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: granafa/grafana:latest
-    container_name: granafa
+    image: grafana/grafana:latest
+    container_name: grafana
     ports:
       - "3000:3000"
-    environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=GRAFANA_PASS
     volumes:
-    - grafana_data:/var/lib/grafana
-    - ./grafana/provisioning:/etc/grafana/provisioning
-    - ./grafana/dashboards:/var/lib/grafana/dashboards
-    depends_on:
-      - prometheus
+      - grafana_data:/var/lib/grafana
     restart: unless-stopped
 
 volumes:
