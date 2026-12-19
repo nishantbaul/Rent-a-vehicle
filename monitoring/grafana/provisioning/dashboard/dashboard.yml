@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Rent-a-Ride
+    orgId: 1
+    folder: Rent-a-Ride Monitoring
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

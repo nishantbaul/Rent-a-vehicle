@@ -28,5 +28,22 @@ services:
       - /var/lib/docker:/var/lib/docker:ro
     restart: unless-stopped
 
+  grafana:
+    image: granafa/grafana:latest
+    container_name: granafa
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=GRAFANA_PASS
+    volumes:
+    - grafana_data:/var/lib/grafana
+    - ./grafana/provisioning:/etc/grafana/provisioning
+    - ./grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
 volumes:
   prometheus_data:
+  grafana_data:
