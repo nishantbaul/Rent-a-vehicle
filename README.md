@@ -1,135 +1,390 @@
+#  Rent-a-Ride – End-to-End DevOps Project
 
-# Rent a Ride
+##  Project Overview
 
-This repository contains the code for a Full stack car rental website with 3 modules User,Admin,Vendor . The project is divided into Client  and  backend 
+Rent-a-Ride is a vehicle rental web application that allows users to explore and book vehicles online. This project focuses on implementing an end-to-end DevOps workflow to automate application building, testing, containerization, deployment, infrastructure provisioning and monitoring.
 
+The application is enhanced with modern DevOps tools and AWS cloud services to achieve a more reliable, scalable and automated deployment process.
 
-## Installation
+##  Project Objectives
 
-Clone Rent a vehicle
+- Automate application build and deployment using Jenkins.
+- Containerize frontend and backend using Docker.
+- Manage source code using Git and GitHub.
+- Provision AWS infrastructure using Terraform.
+- Automate server configuration using Ansible.
+- Deploy and manage containers using Kubernetes.
+- Implement monitoring using Prometheus and Grafana.
+- Perform Docker image vulnerability scanning using Trivy.
+- Reduce manual deployment efforts through CI/CD automation.
 
-```bash
-https://github.com/nishantbaul/Rent-a-vehicle
+##  Technologies Used
+
+| Category | Tools |
+|---|---|
+| Version Control | Git, GitHub |
+| Frontend | React.js, Vite |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| CI/CD | Jenkins |
+| Containerization | Docker, Docker Compose |
+| Container Registry | Docker Hub |
+| Cloud Platform | AWS |
+| Infrastructure as Code | Terraform |
+| Configuration Management | Ansible |
+| Container Orchestration | Kubernetes |
+| Web Server | Nginx |
+| Monitoring | Prometheus, Grafana |
+| Security Scanning | Trivy |
+| Operating System | Ubuntu Linux |
+
+##  DevOps Architecture
+
+```text
+             Developer
+                 |
+                 v
+             GitHub Repo
+                 |
+                 v
+               Jenkins
+                 |
+          +------+------+
+          |      |      |
+          v      v      v
+        Build   Test   Trivy
+          |      |      |
+          +------+------+
+                 |
+                 v
+            Docker Build
+                 |
+                 v
+             Docker Hub
+                 |
+                 v
+          AWS Infrastructure
+              Terraform
+                 |
+                 v
+            AWS EC2 Server
+                Ansible
+                 |
+                 v
+           Docker / Kubernetes
+                 |
+                 v
+               Nginx
+                 |
+          +------+------+
+          |             |
+          v             v
+       Frontend       Backend
+          |             |
+          |          MongoDB
+          |
+          v
+        Users
+
+        Monitoring
+             |
+       +-----+-----+
+       |           |
+       v           v
+   Prometheus   Grafana
 ```
 
-Install node modules
+##  Project Structure
+
+```text
+Rent-a-Ride/
+│
+├── backend/
+├── client/
+│
+├── docker/
+│   ├── backend/
+│   │   └── Dockerfile
+│   └── frontend/
+│       └── Dockerfile
+│
+├── nginx/
+│   └── default.conf
+│
+├── terraform/
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   └── providers.tf
+│
+├── ansible/
+│   ├── inventory.ini
+│   └── playbook.yml
+│
+├── kubernetes/
+│   ├── namespace.yaml
+│   ├── backend-deployment.yaml
+│   ├── backend-service.yaml
+│   ├── frontend-deployment.yaml
+│   └── frontend-service.yaml
+│
+├── monitoring/
+│   ├── prometheus/
+│   │   └── prometheus.yml
+|   ├── grafana/
+|   |     ├── provisioning/
+|   |     |       ├── datasources/
+|   |     |       |       └── prometheus.yml
+|   |     |       └── dashboards/
+|   |     |              └── dashboard.yml
+|   |     └── dashboards/
+|   |             └── rentaride-dashboard.json
+│   └── docker-compose.monitoring.yml
+│
+├── scripts/
+│   ├── deploy.sh
+│   ├── backup.sh
+│   ├── health_check.sh
+│   └── install_dependencies.sh
+│
+├── Jenkinsfile
+├── docker-compose.yml
+├── .gitignore
+└── README.md
+```
+
+##  Implementation Steps
+
+### 1. Clone the Repository
 
 ```bash
-  cd backend
-  npm install
-  npm run dev
+git clone https://github.com/nishantbaul/Rent-a-vehicle
+
+cd Rent-a-Ride
 ```
+
+### 2. Run the Application Locally
+
+Install backend dependencies:
+
 ```bash
-  cd client
-  npm install
-  npm run dev
+cd backend
+npm install
 ```
 
-    
-## Tech Stack
+Start backend:
 
-**Client:** React, Javascript, Redux Toolkit, Material Ui, TailwindCSS, React Toast 
+```bash
+npm run dev
+```
 
-**Server:** Express.js, Mongodb, Cloudinary, Nodemailer , Multer
+Open another terminal:
 
-**Deployed frontend and backend  On AWS ec2, Nginx as Reverse Proxy ,Cloudflare as Dns resolver ,Used Pm2 for uptime**
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Configure the required environment variables for MongoDB, authentication, Cloudinary and email services.
+
+### 3. Docker Containerization
+
+Build backend image:
+
+```bash
+docker build -f docker/backend/Dockerfile -t rentaride-backend:v1 .
+```
+
+Build frontend image:
+
+```bash
+docker build -f docker/frontend/Dockerfile -t rentaride-frontend:v1 .
+```
+
+Run containers using Docker Compose:
+
+```bash
+docker compose up -d --build
+```
+
+Check running containers:
+
+```bash
+docker ps
+```
+
+### 4. AWS Infrastructure Provisioning Using Terraform
+
+Terraform is used to automate AWS infrastructure creation.
+
+Infrastructure includes:
+
+- VPC
+- Public Subnet
+- Internet Gateway
+- Route Table
+- Security Group
+- EC2 Instance
+
+Commands:
+
+```bash
+cd terraform
+
+terraform init
+
+terraform fmt
+
+terraform validate
+
+terraform plan
+
+terraform apply
+```
+
+### 5. Server Configuration Using Ansible
+
+Ansible automates EC2 server configuration and software installation.
+
+```bash
+cd ansible
+
+ansible -i inventory.ini webservers -m ping
+
+ansible-playbook -i inventory.ini playbook.yml
+```
+
+### 6. CI/CD Pipeline Using Jenkins
+
+Jenkins automates the application delivery process.
+
+Pipeline stages:
+
+1. Source Code Checkout
+2. Dependency Installation
+3. Application Testing
+4. Frontend Build
+5. Docker Image Build
+6. Trivy Security Scan
+7. Docker Hub Image Push
+8. Application Deployment
+
+Configure the GitHub repository and required credentials in Jenkins before executing the pipeline.
+
+### 7. AWS EC2 Deployment
+
+Deploy the Docker containers on AWS EC2.
+
+```bash
+docker pull YOUR_DOCKERHUB_USERNAME/rentaride-backend:v1
+
+docker pull YOUR_DOCKERHUB_USERNAME/rentaride-frontend:v1
+```
+
+Start the application using the configured Docker Compose deployment or deployment scripts.
 
 
-## Project Description
-A full-scale Car Rental Platform with user, admin, and vendor modules, designed to offer seamless vehicle booking, management, and administration. The platform is developed using modern technologies to ensure smooth and efficient operations, catering to different user roles with distinct functionalities.
+```
 
-##
+### 8. Kubernetes Deployment
 
-**Key Features & Modules:**
+Kubernetes is used to manage application containers.
 
-**User Module:**
+Deploy application resources:
 
-* View and Book Vehicles: Users can view available vehicles and book them online.
-* Profile Management: Users can view and edit their profiles, as well as manage their account settings.
-* Order Management: View past and upcoming orders; users can only access their own bookings.
-* Account Management: Users can sign up, sign in, delete their account, and sign out seamlessly.
-* Email Notifications: After booking a vehicle, users receive an email with order details.
+```bash
+kubectl apply -f kubernetes/namespace.yaml
 
-**Admin Module:**
+kubectl apply -f kubernetes/
+```
 
-* Booking Management: Admins can view and manage bookings, including booking details and statuses.
+Check pods:
 
-* Vendor Management: View and approve/reject vendors, as well as remove vendors from the platform.
+```bash
+kubectl get pods -n rentaride
+```
 
-* Vehicle Management: Admins can view, update, and delete vehicle listings.
+Check services:
 
-* User Management: Admins have the ability to remove users from the platform.
+```bash
+kubectl get services -n rentaride
+```
 
-**Vendor Module:**
+### 9. Monitoring Using Prometheus and Grafana
 
-* Sign Up and Sign In: Separate sign-up and sign-in flow for vendors.
+Prometheus collects infrastructure and container metrics.
 
-* Vehicle Listing: Vendors can add their vehicles to the platform for approval by the admin. Approved vehicles will be listed on the site.
+Grafana provides dashboards to visualize monitoring data.
 
-* Order Notifications: Vendors receive updates on orders when users book their vehicles.
+Monitoring includes:
 
-##
+- CPU utilization
+- Memory utilization
+- Disk usage
+- Network traffic
+- Container status
+- Application health
 
-**Technology Stack:**
+##  Security Implementation
 
-**Frontend:** React.js (with Vite), Redux Toolkit, Tailwind CSS, React Hook Form, Zod for form validation, Google OAuth, Razorpay for payment processing.
+- Trivy image vulnerability scanning.
+- Secure environment variable management.
+- AWS Security Groups.
+- SSH access restricted to authorized IP addresses.
+- Jenkins credentials management.
+- Avoid committing passwords and API keys to GitHub.
 
-**Backend:** Node.js, Express.js, MongoDB, Multer for handling multipart form data, Nodemailer for sending emails, Cloudinary for media storage, MVC architecture, JWT with access and refresh tokens, Protected routes, Role-based access control.
+##  Expected Project Outcomes
 
-**Database:** MongoDB with aggregation pipelines, referencing models, and optimized storage solutions.
+- Automated application build and deployment.
+- Consistent application environments using Docker.
+- Automated AWS infrastructure provisioning.
+- Reduced manual server configuration.
+- Container orchestration using Kubernetes.
+- Improved application visibility through monitoring.
+- Early identification of container vulnerabilities.
 
-**Deployment:** Deployed on AWS EC2, utilizing Nginx as a reverse proxy, and Cloudflare for DNS management.
+##  Future Enhancements
 
-##
+- Implement AWS EKS for managed Kubernetes.
+- Configure HTTPS using SSL certificates.
+- Integrate AWS CloudWatch.
+- Add automated database backup and recovery.
+- Implement centralized logging using Loki.
+- Introduce Helm charts for Kubernetes deployments.
+- Add automated rollback strategies.
+- Implement advanced DevSecOps practices.
 
-**Features & Implementations:**
+## Learning Outcomes
 
-* JWT Authentication: Integrated JWT access and refresh tokens to secure user, admin, and vendor login flows.
+Through this project, I gained practical experience with:
 
-* Role-Based Access: Implemented protected routes and role-based access to restrict access based on user roles (Admin, User, Vendor).
+- Git and GitHub version control.
+- Docker and container management.
+- Jenkins CI/CD pipeline implementation.
+- AWS cloud infrastructure.
+- Terraform infrastructure automation.
+- Ansible configuration management.
+- Kubernetes container orchestration.
+- Prometheus and Grafana monitoring.
+- Trivy container security scanning.
 
-* Dynamic Location Selector: The location picker dynamically updates pickup and drop-off options based on user location selection.
+##  Author
 
-* Search, Sort, Filter Functionality: Enhanced search, filter, and sort capabilities for seamless vehicle browsing and booking.
+**Nishant Baul**
 
-* UI Development: Built most of the UI from scratch, including dynamic form validations using Zod and React Hook Form.
-
-* Google OAuth: Integrated Google OAuth for quick and secure sign-up/sign-in functionality.
-
-* Email Notifications: Implemented automated email notifications for vehicle booking confirmations using Nodemailer.
-
-* Cloudinary Integration: Used Cloudinary to handle image and video storage, reducing the database load by optimizing media assets.
-
-* MongoDB: Used four main models to take advantage of MongoDB’s referencing functionality, improving data organization and retrieval efficiency.
-
-* Multer: Utilized Multer to handle file uploads for vehicles, including images and videos.
-
-* Version Control: Employed Git throughout the project for version control, collaboration, and backup.
-## Screenshots
-
-//user
-<img width="1440" alt="Screenshot 2024-04-06 at 3 06 32 PM" src="https://github.com/user-attachments/assets/4b769f7d-5d2c-43a7-8283-07fa8402de92">
-<img width="1430" alt="Screenshot 2024-12-10 at 12 35 41 AM" src="https://github.com/user-attachments/assets/5d6e0160-5f1d-4e67-a64e-1e18fb17a590">
-<img width="1425" alt="Screenshot 2024-12-10 at 12 35 58 AM" src="https://github.com/user-attachments/assets/ac6b0f33-344e-4009-a979-23ea7dc3a5bb">
-<img width="1430" alt="Screenshot 2024-12-10 at 12 36 15 AM" src="https://github.com/user-attachments/assets/40e2dc7d-0694-483d-bf4a-badac9c4d5f3">
-<img width="1426" alt="Screenshot 2024-12-10 at 12 36 28 AM" src="https://github.com/user-attachments/assets/7ce5d1fa-c51f-414b-92da-cc04ac7c3402">
-<img width="1428" alt="Screenshot 2024-12-10 at 1 59 45 AM" src="https://github.com/user-attachments/assets/0e87009c-832d-4c5e-be7c-ecd4df341070">
-<img width="1408" alt="Screenshot 2024-12-10 at 2 00 01 AM" src="https://github.com/user-attachments/assets/baf15b5d-2e04-4410-803b-527dddda1aab">
-
-
-//Admin
-<img width="1418" alt="Screenshot 2024-12-10 at 2 01 09 AM" src="https://github.com/user-attachments/assets/c08e3bf0-2776-4236-80b6-6714d52ec8d7">
-<img width="1421" alt="Screenshot 2024-12-10 at 2 04 29 AM" src="https://github.com/user-attachments/assets/ce6dada8-41b7-4aec-b86a-4a359f6d339f">
-<img width="1431" alt="Screenshot 2024-12-10 at 2 04 42 AM" src="https://github.com/user-attachments/assets/467503a4-ab9a-4396-bc57-1abff5fe8106">
-<img width="1418" alt="Screenshot 2024-12-10 at 2 05 02 AM" src="https://github.com/user-attachments/assets/8e1d2948-6316-420b-8336-30ec7c752b04">
-
-
-//vendor
-<img width="1418" alt="Screenshot 2024-12-10 at 2 05 02 AM" src="https://github.com/user-attachments/assets/59a9a9c7-5dc1-4f61-8d15-43266579386c">
-<img width="1432" alt="Screenshot 2024-12-10 at 2 08 00 AM" src="https://github.com/user-attachments/assets/4e9d8f66-0984-4163-8dea-f9023db56ce0">
+GitHub: https://github.com/nishantbaul/Rent-a-vehicle
 
 
+##  Acknowledgements
 
+Original application source code:
 
+https://github.com/jeevan-aj/Rent-a-Ride
 
+This repository builds upon the original Rent-a-Ride application and adds DevOps automation and deployment configurations.
 
+---
+
+**Note:** This is a learning and portfolio project. Update the implementation details, screenshots and outcomes to reflect the features you have actually completed and tested.
